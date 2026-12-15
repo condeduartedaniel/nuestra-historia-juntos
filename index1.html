@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#641f32">
+<title>Nuestra historia ❤️</title>
+<style>
+:root{--wine:#70263b;--red:#a94450;--cream:#fff8ef;--gold:#c49a58;--ink:#39262a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#c49a58 1px,transparent 1px);background-size:25px 25px;z-index:-1}
+button{font:inherit;cursor:pointer}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:35px 20px;color:#fff8ef;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(49,20,31,.88),rgba(112,38,59,.82)),url('https://images.unsplash.com/photo- Christmas?auto=format&fit=crop&w=1600&q=80');background-color:#5a2636}
+.hero:after{content:"✦  ·  ✧       ✦       ·  ✧";position:absolute;top:8%;left:0;right:0;color:#e8c98d;letter-spacing:18px;font-size:18px;opacity:.8}
+.hero-inner{max-width:760px;position:relative;z-index:1}
+.kicker{letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:#e8c98d}
+h1{font-size:clamp(3rem,10vw,6.8rem);font-weight:normal;line-height:.98;margin:20px 0}
+.hero p{font-size:clamp(1.05rem,3vw,1.35rem);line-height:1.7;max-width:570px;margin:20px auto 30px}
+.btn{border:1px solid #d8b979;background:#d8b979;color:#482331;padding:14px 24px;border-radius:30px;font: bold 12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#f0d7a3}
+.ghost{background:transparent;color:#fff8ef;border-color:#e8c98d;margin-left:8px}
+section{padding:80px 20px;max-width:1050px;margin:auto}
+.eyebrow{text-align:center;color:var(--red);font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
+h2{text-align:center;font-size:clamp(2rem,6vw,3.4rem);font-weight:normal;color:var(--wine);margin:12px 0 18px}
+.intro{text-align:center;max-width:650px;margin:0 auto 42px;line-height:1.8;color:#725b5d}
+.timeline{max-width:700px;margin:45px auto 0;position:relative}
+.timeline:before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:1px;background:#d5b77e}
+.event{position:relative;padding:0 0 36px 58px}
+.dot{position:absolute;left:11px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--wine);border:4px solid #ead8b8;box-shadow:0 0 0 1px var(--gold)}
+.event small{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+.event h3{font-size:1.55rem;font-weight:normal;color:var(--wine);margin:8px 0}
+.event p{line-height:1.75;color:#725b5d;margin:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:35px}
+.photo{background:white;padding:11px 11px 18px;box-shadow:0 8px 24px #4c26301a;transform:rotate(var(--tilt));transition:.25s}
+.photo:hover{transform:rotate(0) translateY(-5px)}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#eadfce}
+.photo figcaption{text-align:center;padding-top:13px;font-size:1rem;color:var(--wine)}
+.photo .hint{display:block;font:10px Arial,sans-serif;color:#9b8580;margin-top:5px}
+.note{background:#f2e7d8;border:1px solid #e4d1b3;padding:30px;border-radius:4px;max-width:760px;margin:35px auto;text-align:center;line-height:1.9;font-size:1.12rem}
+.letter{max-width:720px;margin:35px auto;background:#fffdf8;padding:clamp(25px,6vw,55px);box-shadow:0 12px 40px #4c263014;border:1px solid #eadcc7;line-height:1.95;font-size:1.08rem}
+.letter .salute{font-size:1.5rem;color:var(--wine)}
+.promise{background:linear-gradient(145deg,#4c1e30,#792d43);color:#fff8ef;text-align:center;padding:85px 22px}
+.promise h2{color:#f3d9a8}
+.promise p{max-width:650px;margin:20px auto;line-height:1.9;font-size:1.2rem}
+footer{text-align:center;padding:30px;color:#8e7775;font-size:.9rem}
+.musicbar{position:fixed;right:15px;bottom:15px;z-index:5;display:flex;gap:8px;align-items:center;background:#fffdf2;border:1px solid #e3d1ae;padding:8px 12px;border-radius:30px;box-shadow:0 5px 20px #0002;font:11px Arial,sans-serif;color:var(--wine)}
+.musicbar button{border:0;background:var(--wine);color:white;border-radius:20px;padding:9px 12px}
+#musicFile{display:none}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.65;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr);gap:13px}.photo{padding:8px 8px 14px}.hero{min-height:92svh}.ghost{margin:10px 0 0}}
+@media(max-width:420px){.gallery{grid-template-columns:1fr 1fr}.photo figcaption{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header class="hero" id="inicio">
+  <div class="snow" id="snow"></div>
+  <div class="hero-inner">
+    <div class="kicker">Una Navidad · Nuestra historia</div>
+    <h1>Mi mejor<br>regalo eres tú</h1>
+    <p>Entre tantos días, tantos lugares y tantas casualidades, qué suerte la mía haber encontrado mi lugar favorito en ti.</p>
+    <button class="btn" onclick="document.querySelector('#historia').scrollIntoView({behavior:'smooth'})">Entrar en nuestra historia</button>
+    <button class="btn ghost" onclick="document.querySelector('#carta').scrollIntoView({behavior:'smooth'})">Leer mi carta</button>
+  </div>
+</header>
+
+<section id="historia">
+  <div class="eyebrow">Capítulos de nosotros</div>
+  <h2>Todo empezó contigo</h2>
+  <p class="intro">Hay fechas que se quedan para siempre. Estas son algunas de las que hicieron que nuestra historia se convirtiera en mi historia favorita.</p>
+  <div class="timeline">
+    <article class="event"><span class="dot"></span><small>1 de abril de 2026 · Nuestro primer beso</small><h3>Un beso que lo cambió todo</h3><p>No sabía que un momento tan sencillo podía quedarse tan dentro de mí. Aquel día empezó algo que hoy no cambiaría por nada.</p></article>
+    <article class="event"><span class="dot"></span><small>2 de mayo de 2026 · Nuestro comienzo</small><h3>Elegirnos cada día</h3><p>Desde ese día empezamos a escribir nuestra historia juntos. Y qué bonito ha sido descubrir que mi persona favorita también podía ser mi compañera de vida.</p></article>
+    <article class="event"><span class="dot"></span><small>Agosto de 2026 · Nuestro hogar</small><h3>Un paso más cerca de ti</h3><p>Me independicé y nos mudamos juntos. Dejé atrás la casa de mis padres para construir contigo nuestro día a día. Porque mi hogar no es solo un lugar: es donde estás tú.</p></article>
+    <article class="event"><span class="dot"></span><small>Diciembre de 2026 · Nuestro presente</small><h3>Y todavía nos queda tanto</h3><p>Quiero seguir sumando viajes, cenas, tonterías, abrazos, domingos tranquilos y miles de recuerdos a tu lado.</p></article>
+  </div>
+</section>
+
+<section id="recuerdos">
+  <div class="eyebrow">Pequeños instantes, recuerdos enormes</div>
+  <h2>Nuestro álbum</h2>
+  <p class="intro">Aquí van nuestras primeras fotos, los viajes, las citas y esos momentos normales que contigo se vuelven extraordinarios. Sustituye las imágenes de ejemplo por vuestras fotos.</p>
+  <div class="gallery">
+    <figure class="photo" style="--tilt:-2deg"><img src="fotos/primera-foto.jpg" alt="Nuestra primera foto"><figcaption>Nuestra primera foto<span class="hint">El principio de todo</span></figcaption></figure>
+    <figure class="photo" style="--tilt:2deg"><img src="fotos/primer-viaje.jpg" alt="Nuestro primer viaje"><figcaption>Una aventura juntos<span class="hint">Un lugar, mil recuerdos</span></figcaption></figure>
+    <figure class="photo" style="--tilt:-1deg"><img src="fotos/nuestra-cita.jpg" alt="Una de nuestras citas"><figcaption>Nuestras citas<span class="hint">Mi plan favorito: tú</span></figcaption></figure>
+    <figure class="photo" style="--tilt:2deg"><img src="fotos/risas.jpg" alt="Un momento divertido"><figcaption> nuestras tonterías<span class="hint">Mi risa favorita</span></figcaption></figure>
+    <figure class="photo" style="--tilt:-2deg"><img src="fotos/nuestro-hogar.jpg" alt="Nuestro hogar"><figcaption>Nuestro hogar<span class="hint">Donde estés tú</span></figcaption></figure>
+    <figure class="photo" style="--tilt:1deg"><img src="fotos/recuerdo-especial.jpg" alt="Un recuerdo especial"><figcaption>Y muchos más<span class="hint">Esto solo acaba de empezar</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Lo que siento por ti</div>
+  <h2>Mi lugar favorito</h2>
+  <div class="note">No necesito que la vida sea perfecta ni que todos los días sean extraordinarios. Me basta con despertarme y saber que estás a mi lado. No hay nada que desee más que compartir contigo cada uno de mis días. Tú eres mi lugar favorito, mi hogar y mi mejor casualidad. ❤️</div>
+</section>
+
+<section id="carta">
+  <div class="eyebrow">Unas palabras para ti</div>
+  <h2>Si pudiera pedir un deseo…</h2>
+  <article class="letter">
+    <p class="salute">Mi amor,</p>
+    <p>Quería regalarte algo diferente esta Navidad. Algo que no se quedara en un objeto, sino que guardara un poquito de todo lo que hemos vivido.</p>
+    <p>Desde aquel primer beso del 1 de abril, pasando por el 2 de mayo, cuando empezamos a ser novios, hasta agosto, cuando dimos el paso de vivir juntos, cada momento me ha enseñado lo bonito que es compartir la vida contigo.</p>
+    <p>Gracias por cada viaje, cada cita, cada abrazo, cada risa y también por esos días sencillos que se vuelven especiales simplemente porque estás tú. Gracias por hacer que un hogar sea mucho más que cuatro paredes.</p>
+    <p>Ojalá nunca nos falten las ganas de cuidarnos, escucharnos, reírnos y seguir eligiéndonos. No quiero una vida perfecta; quiero una vida real, con sus días buenos y difíciles, pero siempre contigo.</p>
+    <p>Te amo muchísimo. Y si volviera al principio, volvería a buscarte, a besarte y a elegirte.</p>
+    <p>Con todo mi amor,<br><strong>Tu persona ❤️</strong></p>
+  </article>
+</section>
+
+<section class="promise" id="promesa">
+  <div class="eyebrow" style="color:#e8c98d">Mi promesa para nosotros</div>
+  <h2>Que nos queden mil Navidades</h2>
+  <p>No puedo prometerte que todos los días serán fáciles. Pero sí puedo prometerte que quiero seguir caminando a tu lado, celebrar tus alegrías, sostenerte en los días difíciles y construir contigo todos esos sueños que todavía nos esperan.</p>
+  <p><strong>Mi deseo no es solo pasar otra Navidad contigo. Es tener la suerte de compartir contigo todas las que vengan.</strong></p>
+  <div style="font-size:2rem;margin-top:28px;color:#e8c98d">∞</div>
+  <p style="font-size:1rem">Hoy, mañana y en cada versión de nuestro futuro.</p>
+</section>
+<footer>Hecho con amor, para nosotros. ❤️</footer>
+
+<div class="musicbar">
+  <span>♫ Hecha pa’ mí — Boza</span>
+  <button id="musicButton" onclick="toggleMusic()">Activar</button>
+  <label for="musicFile" style="cursor:pointer">Cargar audio</label>
+  <input id="musicFile" type="file" accept="audio/*">
+  <audio id="audio" loop></audio>
+</div>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<32;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(8+Math.random()*13)+'px';snow.appendChild(f)}
+const audio=document.getElementById('audio'),btn=document.getElementById('musicButton');
+document.getElementById('musicFile').addEventListener('change',e=>{const file=e.target.files[0];if(file){audio.src=URL.createObjectURL(file);audio.play().then(()=>btn.textContent='Pausar').catch(()=>btn.textContent='Reintentar')}});
+function toggleMusic(){if(!audio.src){document.getElementById('musicFile').click();return}if(audio.paused){audio.play().then(()=>btn.textContent='Pausar')}else{audio.pause();btn.textContent='Activar'}}
+</script>
+</body>
+</html>
